@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Sakire Ipek Demircan Aktas">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+   .report-card {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 90%;
+    }
+    h1 {
+      color: #005b99;
+    }
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // Declare variables
+  let rawName = "";
+  let username = "";
+  let sale = "";
+  let subtotal = 0;
+  let commissionRate = 0;
+  let commissionAmount = 0;
+  let totalEarnings = 0;
+  let formattedSubtotal = "";
+  let formattedCommissionRate = "";
+  let formattedCommissionAmount = "";
+  let formattedTotalEarnings = "";
+
+  // Ask for user's name
+  rawName = prompt("Please enter your name:");
+  username = rawName.charAt(0).toUpperCase() + rawName.slice(1).toLowerCase();
+
+  // Begin loop to collect sales
+  do {
+    sale = prompt("Enter the dollar amount for your sales a single sale at a time. Enter Done when you are finished.");
+    if (sale.toLowerCase() !== "done") {
+      let saleAmount = parseFloat(sale);
+      if (!isNaN(saleAmount) && saleAmount > 0) {
+        subtotal += saleAmount;
+      }
+    }
+  } while (sale.toLowerCase() !== "done");
+
+  // Determine commission rate
+  if (subtotal <= 0) {
+    commissionRate = 0;
+  } else if (subtotal <= 499.99) {
+    commissionRate = 0.05;
+  } else if (subtotal <= 999.99) {
+    commissionRate = 0.10;
+  } else {
+    commissionRate = 0.15;
+  }
+
+  // Calculate commission and total earnings
+  commissionAmount = subtotal * commissionRate;
+  totalEarnings = subtotal + commissionAmount;
+
+  // Format values
+  formattedSubtotal = subtotal.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  formattedCommissionRate = (commissionRate * 100).toFixed(2) + "%";
+  formattedCommissionAmount = commissionAmount.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  formattedTotalEarnings = totalEarnings.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+  // Final Output 
+  document.write(`<div class="report-card">
+    <h1>Hello ${username}, Here is your Weekly Commission Report.</h1>
+    <p>Your sales total is ${formattedSubtotal}, so your commission rate is ${formattedCommissionRate}</p>
+    <p>Your total commission is ${formattedCommissionAmount}.</p>
+    <p>Your total earnings are ${formattedTotalEarnings}.</p>
+    </div>`);
+</script>
+
+</body>
+</html>
